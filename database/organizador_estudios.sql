@@ -1,0 +1,3 @@
+CREATE  DATABASE IF NOT EXITS organizador_estudios
+CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE organizador_estudios;
