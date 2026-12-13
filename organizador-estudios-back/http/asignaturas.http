@@ -1,0 +1,44 @@
+# ===== PRUEBAS DE LA API: ASIGNATURAS =====
+# Cada petición se separa con ### y se lanza con "Send Request"
+
+### 1. Listar todas (GET)
+GET http://localhost:3000/api/asignaturas
+
+### 2. Crear una (POST): el JSON va debajo de una línea en blanco
+POST http://localhost:3000/api/asignaturas
+Content-Type: application/json
+
+{
+  "nombre": "Interfaces",
+  "profesor": "Ana",
+  "curso": "2º DAM",
+  "color": "#3aff99"
+}
+
+### 3. Buscar la 1 (GET con id)
+GET http://localhost:3000/api/asignaturas/1
+
+### 4. Modificar la 3 (PUT): se envían TODOS los campos
+PUT http://localhost:3000/api/asignaturas/3
+Content-Type: application/json
+
+{
+  "nombre": "Interfaces",
+  "profesor": "Marta",
+  "curso": "2º DAM",
+  "color": "#3aff99"
+}
+
+### 5. Modificar una que no existe (debe dar 404)
+PUT http://localhost:3000/api/asignaturas/99
+Content-Type: application/json
+
+{
+  "nombre": "No existo"
+}
+
+### 6. Borrar la 3 (DELETE)
+DELETE http://localhost:3000/api/asignaturas/3
+
+### 7. Borrar la 3 otra vez (debe dar 404)
+DELETE http://localhost:3000/api/asignaturas/3
