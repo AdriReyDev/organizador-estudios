@@ -21,6 +21,8 @@ export class AsignaturaList implements OnInit{
   }
 
   // METODOS
+
+  //Pide la lista al servicio y la guarda en la singal
   cargarAsignaturas():void {
     this.asignaturaService.getAsignaturas().subscribe({
       // Si llega: mete los datos en la caja
@@ -29,5 +31,18 @@ export class AsignaturaList implements OnInit{
       // Si falla: guarda el mensaje de manejarError
       error: (err:Error) => this.mensajeError.set(err.message),
     });
+  }
+
+  // Borra una asignatura y recarga la lista
+  eliminar(id: number):void{
+    // Pregunta antes de borrar, si se pulsa cancelar se sale
+    if(!confirm('Seguro que quieres borrar esta asignatura?')){
+      return
+    }
+    // Pide al servicio el delete y espera la respuesta
+   this.asignaturaService.eliminarAsignatura(id).subscribe({
+    next: () => this.cargarAsignaturas(),
+    error: (err: Error) => this.mensajeError.set(err.message)
+   });
   }
 }

@@ -14,6 +14,7 @@
       <th>Nombre</th>
       <th>Profesor</th>
       <th>Curso</th>
+      <th>Acción</th>
     </tr>
   </thead>
   <tbody>
@@ -27,6 +28,7 @@
          <td>{{asignatura.nombre}}</td>
          <td>{{asignatura.profesor}}</td>
          <td>{{asignatura.curso}}</td>
+         <td><button type="button" (click)="eliminar(asignatura.id!)">Borrar</button></td>
       </tr>
       <!-- Si la lista está vacía muestra esto -->
      }@empty {
