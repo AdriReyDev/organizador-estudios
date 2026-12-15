@@ -20,7 +20,7 @@ export class AsignaturaService {
     return this.http.get<Asignatura>(`${this.apiUrl}/${id}`).pipe(catchError(this.manejarError));
   }
   // POST /api/asignaturas -> crea; "asignatura" viaja como JSON
-  crearAsignaturas(asignatura: Asignatura): Observable<Asignatura> {
+  crearAsignatura(asignatura: Asignatura): Observable<Asignatura> {
     return this.http.post<Asignatura>(this.apiUrl, asignatura).pipe(catchError(this.manejarError));
   }
   // PUT /api/asignaturas/{id} -> modifica la asignatura con ese id

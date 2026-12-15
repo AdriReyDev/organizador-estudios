@@ -1,0 +1,33 @@
+/* ===== 1 TABLA ===== */
+
+/* Ocupa todo el ancho y une los bordes de las celdas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Celdas: espacio por dentro y línea abajo */
+th, td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+
+/* ===== 2 CUADRADITO DE COLOR ===== */
+
+/* Le da tamaño al span para que se vea el color */
+.color {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+}
+
+
+/* ===== 3 ERROR ===== */
+
+/* Mensaje de error en rojo */
+.error {
+  color: #c0392b;
+}

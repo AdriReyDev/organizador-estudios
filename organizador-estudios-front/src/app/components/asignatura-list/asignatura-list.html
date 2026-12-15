@@ -1,0 +1,39 @@
+<!-- Titulo. cambiará por el del componente que toque -->
+<h2>Asignaturas</h2>
+
+<!-- MENSAJE DE ERROR -->
+<!-- Solo se ve si mensaje de error tiene texto -->
+@if (mensajeError()) {
+  <p class="error">{{ mensajeError() }}</p>
+}
+<!-- TABLA -->
+<table>
+  <thead>
+    <tr>
+      <th>Color</th>
+      <th>Nombre</th>
+      <th>Profesor</th>
+      <th>Curso</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- Usamos @for para recorrer la tabla -->
+    <!-- track = como distingue cada una en este caso id -->
+     @for (asignatura of asignaturas(); track asignatura.id){
+      <tr>
+        <!-- Cuadradito pintado con el color de la asignatura -->
+         <td><span class="color" [style.background]="asignatura.color"></span></td>
+         <!-- Pinta cada campo -->
+         <td>{{asignatura.nombre}}</td>
+         <td>{{asignatura.profesor}}</td>
+         <td>{{asignatura.curso}}</td>
+      </tr>
+      <!-- Si la lista está vacía muestra esto -->
+     }@empty {
+      <tr>
+        <!-- colspan="4" la celda ocupa 4 columnas-->
+         <td colspan="4">No hay asignaturas todavía</td>
+      </tr>
+     }
+  </tbody>
+</table>
